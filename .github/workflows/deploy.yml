@@ -25,7 +25,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --fetch-retries=5 --fetch-timeout=300000
       - run: npm run build
 
       - uses: actions/configure-pages@v5
